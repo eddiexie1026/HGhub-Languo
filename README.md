@@ -81,3 +81,34 @@ https://raw.githubusercontent.com/eddiexie1026/HGhub-Languo/main/hitwo-hghub-sou
 - 不再用总集数强行补全分集，而是提取网页分集目录中的实际有效编号，过滤 `null` 与重复项。官网显示的全剧总集数可能与当前可见分集数量不一致。
 - 官方作品页分集按钮只引导 App 的情况下，不再伪装成外部视频流；改为 HPP 官方支持的 `UNSUPPORTED` 错误。
 - 未发现经验证的网页媒体流、官方开发者播放 API 或第三方授权，**没有实现 HGhub 内视频播放**。若需使用官方服务，请优先在官方 App 内观看。
+
+
+## GScenes 基色 — v0.1.0 网页导航测试版
+
+官网：https://www.gscenes.com/
+
+**单文件导入链接：**
+```
+https://raw.githubusercontent.com/eddiexie1026/HGhub-Languo/main/gscenes-hghub-source.js
+```
+
+**原来的订阅清单也已包含 GScenes：**
+```
+https://raw.githubusercontent.com/eddiexie1026/HGhub-Languo/main/manifest.json
+```
+
+### 功能
+
+- 阅读公开网页的最新上线、AI 短剧、AI 漫剧与真人短剧栏目；最新栏目支持已验证的分页样式 `/viewall/latest/page/2/`。
+- 根据真实网页 `/watch/<作品slug>/<集数>/` 链接展示作品详情；仅列出已知有效分集，不推测未列出的付费/其他分集。
+- 在 HGhub 中点击分集后，由浏览器打开 GScenes **真实网页播放页**。这不是 HGhub 内置播放器播放，也不包含第三方原生视频媒体地址。
+- 搜索仅匹配最新上线第一页的作品标题，也接受完整 GScenes watch URL；**不是官网全库搜索**。
+- 不要求将账号、Cookie 或 Token 输入插件；所有登录、年龄确认、地区/会员权限由官网处理。
+
+### 尚未验证与网站限制
+
+- 尚未完成 HGhub v0.0.4 Windows 实机导入、非空列表和播放端到端验证。
+- 如果目标站点修改 DOM 或限制第三方客户端访问，分类/详情可能解析失败。
+- 没有确认可授权用于 HGhub 内置播放器的 MP4/M3U8 流。
+- 网站 2026-07-29 更新的条款限制未经许可抓取、非公开接口、下载或绕过访问控制。请先确认你有权开展自动化接入，且不可通过此插件绕过站点控制。
+- 不进行后台遍历、批量下载、镜像站、非公开 API 查询或付费/DRM 绕过。
