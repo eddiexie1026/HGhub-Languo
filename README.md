@@ -112,3 +112,24 @@ https://raw.githubusercontent.com/eddiexie1026/HGhub-Languo/main/manifest.json
 - 没有确认可授权用于 HGhub 内置播放器的 MP4/M3U8 流。
 - 网站 2026-07-29 更新的条款限制未经许可抓取、非公开接口、下载或绕过访问控制。请先确认你有权开展自动化接入，且不可通过此插件绕过站点控制。
 - 不进行后台遍历、批量下载、镜像站、非公开 API 查询或付费/DRM 绕过。
+
+
+## 黄豆短剧 hddj.tv — HPP v0.1.0 测试版
+
+单独导入 URL：
+```
+https://raw.githubusercontent.com/eddiexie1026/HGhub-Languo/main/hddj-hghub-source.js
+```
+共同订阅 URL：
+```
+https://raw.githubusercontent.com/eddiexie1026/HGhub-Languo/main/manifest.json
+```
+
+- 目标是 **https://hddj.tv/**（不是 `aihuangdou.com` 或 `huangdoudj.com`）。
+- 分类：首页、独家原创、博主专区、会员专区、魔改、AI 漫剧、二次元、擦边、真人、黑料、厂牌（11 类）。
+- 网页分类、作品卡片、分页、关键词搜索（兼容 keyword/q 两种候选参数）、作品详情、分集编号与页面免费/付费标记。
+- 内置 HLS 播放：只对官网页面列出且可访问的剧集请求 `/play/<id>/<episode>.m3u8`，**检查响应确实以 `#EXTM3U` 开头**，成功后返回 HPP `kind:media,format:hls`。遇到官网锁定/拒绝或流不存在时明确报错，不回退伪造播放。
+- 无需登录凭据；不会绕过付费/VIP 或其他访问控制，无法自动播放需要会员凭据的已购剧集。
+- **仍未经过 HGhub v0.0.4 Windows 实机导入以及目标站点非空搜索/播放验证。** 站点改版或访问限制可能导致列表/播放失败。
+- 参考不同客户端原始项目（不是复制原项目源码）：[TVBox 公开页源](https://github.com/wliqi495-create/jaychou123/blob/main/yingshi/pytesx/黄豆短剧.py) 与 [Fongmi 复杂解析源](https://github.com/xjyss/TT/blob/main/PY/黄豆短剧.py)；以上均非 HGhub 插件。
+- 请勿将 Cookie、会话令牌、个人信息或临时签名视频 URL 提交到公开 GitHub 仓库。
